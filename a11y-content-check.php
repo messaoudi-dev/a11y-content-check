@@ -3,7 +3,7 @@
  * Plugin Name:       A11y Content Check
  * Plugin URI:        https://github.com/messaoudi-dev/a11y-content-check
  * Description:       Prüft veröffentlichte Seiten und Beiträge auf vier häufige Barrierefreiheitsfehler im HTML.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Author:            Ayoub Messaoudi
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION     = '0.1.0';
+const VERSION     = '0.2.0';
 const PLUGIN_FILE = __FILE__;
 
 /**
