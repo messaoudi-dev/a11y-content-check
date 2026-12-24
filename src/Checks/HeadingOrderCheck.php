@@ -45,6 +45,28 @@ final class HeadingOrderCheck implements Check {
 	}
 
 	/**
+	 * Hinweis für eine zweite h1: wie man den Befund behebt.
+	 */
+	private function hint_second_h1(): string {
+		return __( 'Mach aus dieser Überschrift eine h2. Eine Seite sollte nur eine h1 haben, meist den Seitentitel, den das Theme ausgibt.', 'a11y-content-check' );
+	}
+
+	/**
+	 * Hinweis für eine übersprungene Ebene: wie man den Befund behebt.
+	 *
+	 * @param int $found    Die gefundene Ebene, etwa 4 für h4.
+	 * @param int $expected Die passende Ebene, etwa 3 für h3.
+	 */
+	private function hint_skipped_level( int $found, int $expected ): string {
+		return sprintf(
+			/* translators: 1: gefundene Ebene, etwa h4. 2: passende Ebene, etwa h3. */
+			__( 'Ändere diese Überschrift von %1$s auf %2$s, damit keine Ebene fehlt.', 'a11y-content-check' ),
+			'h' . $found,
+			'h' . $expected
+		);
+	}
+
+	/**
 	 * Geht die Überschriften in Dokumentreihenfolge durch.
 	 *
 	 * @param DOMXPath $xpath Das zu prüfende Dokument.
@@ -76,7 +98,8 @@ final class HeadingOrderCheck implements Check {
 						$this->id(),
 						__( 'Mehr als eine h1 im Inhalt', 'a11y-content-check' ),
 						$this->snippet( $node ),
-						Finding::SEVERITY_WARNING
+						Finding::SEVERITY_WARNING,
+						$this->hint_second_h1()
 					);
 				}
 			}
@@ -91,7 +114,8 @@ final class HeadingOrderCheck implements Check {
 						'h' . $level
 					),
 					$this->snippet( $node ),
-					Finding::SEVERITY_WARNING
+					Finding::SEVERITY_WARNING,
+					$this->hint_skipped_level( $level, $previous + 1 )
 				);
 			}
 

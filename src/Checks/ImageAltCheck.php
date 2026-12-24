@@ -40,6 +40,14 @@ final class ImageAltCheck implements Check {
 	}
 
 	/**
+	 * Hinweis für die Ergebnistabelle: wie man den Befund behebt.
+	 */
+	private function hint(): string {
+		/* translators: alt="" ist HTML-Code und bleibt unübersetzt. */
+		return __( 'Trage im Bild-Block unter „Alternativer Text“ kurz ein, was das Bild zeigt. Ist das Bild reine Dekoration, setze ein leeres alt="", damit Screenreader es überspringen.', 'a11y-content-check' );
+	}
+
+	/**
 	 * Sucht alle img-Elemente ohne alt-Attribut.
 	 *
 	 * @param DOMXPath $xpath Das zu prüfende Dokument.
@@ -63,7 +71,8 @@ final class ImageAltCheck implements Check {
 				$this->id(),
 				$this->label(),
 				$this->snippet( $node ),
-				Finding::SEVERITY_ERROR
+				Finding::SEVERITY_ERROR,
+				$this->hint()
 			);
 		}
 

@@ -64,6 +64,14 @@ final class FormLabelCheck implements Check {
 	}
 
 	/**
+	 * Hinweis für die Ergebnistabelle: wie man den Befund behebt.
+	 */
+	private function hint(): string {
+		/* translators: label, for, id und aria-label sind HTML-Namen und bleiben unübersetzt. */
+		return __( 'Gib dem Feld eine sichtbare Beschriftung: ein label-Element, dessen for-Attribut zur id des Feldes passt. In Formular-Plugins heißt diese Einstellung meist „Beschriftung“ oder „Label“. Geht kein sichtbarer Text, nutze aria-label.', 'a11y-content-check' );
+	}
+
+	/**
 	 * Sucht alle Formularfelder ohne Beschriftung.
 	 *
 	 * @param DOMXPath $xpath Das zu prüfende Dokument.
@@ -96,7 +104,8 @@ final class FormLabelCheck implements Check {
 				$this->id(),
 				$this->label(),
 				$this->snippet( $node ),
-				Finding::SEVERITY_ERROR
+				Finding::SEVERITY_ERROR,
+				$this->hint()
 			);
 		}
 

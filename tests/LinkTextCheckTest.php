@@ -56,6 +56,13 @@ final class LinkTextCheckTest extends TestCase {
 		self::assertStringContainsString( 'Bitte hier', $findings[0]->snippet );
 	}
 
+	public function test_hinweis_nennt_linktext_wie_im_beitrag(): void {
+		$findings = $this->check( '<a href="/a">  Hier   klicken </a>' );
+
+		self::assertCount( 1, $findings );
+		self::assertStringContainsString( '„Hier klicken“', $findings[0]->hint );
+	}
+
 	/**
 	 * Lässt die Prüfung mit der Standardliste über ein HTML-Fragment laufen.
 	 *

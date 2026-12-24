@@ -76,6 +76,19 @@ final class LinkTextCheck implements Check {
 	}
 
 	/**
+	 * Hinweis für die Ergebnistabelle: wie man den Befund behebt.
+	 *
+	 * @param string $link_text Der Linktext, wie er im Beitrag steht.
+	 */
+	private function hint( string $link_text ): string {
+		return sprintf(
+			/* translators: %s: der gefundene Linktext, etwa „Hier klicken“. */
+			__( 'Ersetze „%s“ durch einen Text, der auch ohne den Satz drumherum sagt, wohin der Link führt, zum Beispiel „Preisliste als PDF herunterladen“.', 'a11y-content-check' ),
+			$link_text
+		);
+	}
+
+	/**
 	 * Sucht alle Links, deren Text auf der Liste steht.
 	 *
 	 * @param DOMXPath $xpath Das zu prüfende Dokument.
@@ -109,11 +122,23 @@ final class LinkTextCheck implements Check {
 				$this->id(),
 				$this->label(),
 				$this->snippet( $node ),
-				Finding::SEVERITY_WARNING
+				Finding::SEVERITY_WARNING,
+				$this->hint( $this->display_text( $node->textContent ) )
 			);
 		}
 
 		return $findings;
+	}
+
+	/**
+	 * Bereitet einen Linktext für die Anzeige auf: Mehrfache Leerzeichen
+	 * zu einem und außen getrimmt. Groß- und Kleinschreibung und
+	 * Satzzeichen bleiben, damit der Text im Editor wiederzufinden ist.
+	 *
+	 * @param string $text Der rohe Text.
+	 */
+	private function display_text( string $text ): string {
+		return trim( preg_replace( '/\s+/u', ' ', $text ) ?? $text );
 	}
 
 	/**

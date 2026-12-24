@@ -46,6 +46,14 @@ final class ImageAltCheckTest extends TestCase {
 		self::assertStringContainsString( 'bild.jpg', $findings[0]->snippet );
 	}
 
+	public function test_hinweis_nennt_feld_und_leeres_alt(): void {
+		$findings = $this->check( '<img src="bild.jpg">' );
+
+		self::assertCount( 1, $findings );
+		self::assertStringContainsString( 'Alternativer Text', $findings[0]->hint );
+		self::assertStringContainsString( 'alt=""', $findings[0]->hint );
+	}
+
 	public function test_dokument_ohne_bilder_liefert_nichts(): void {
 		self::assertSame( array(), $this->check( '<p>Nur Text, kein Bild.</p>' ) );
 	}

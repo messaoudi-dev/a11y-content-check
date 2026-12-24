@@ -24,12 +24,14 @@ final class Finding {
 	 * @param string $message  Beschreibung für den Benutzer.
 	 * @param string $snippet  Die gefundene Stelle im HTML, gekürzt.
 	 * @param string $severity SEVERITY_ERROR oder SEVERITY_WARNING.
+	 * @param string $hint     Was der Benutzer tun soll, um den Befund zu beheben.
 	 */
 	public function __construct(
 		public readonly string $check_id,
 		public readonly string $message,
 		public readonly string $snippet,
-		public readonly string $severity = self::SEVERITY_ERROR
+		public readonly string $severity,
+		public readonly string $hint
 	) {
 	}
 }

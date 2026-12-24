@@ -60,6 +60,14 @@ final class FormLabelCheckTest extends TestCase {
 		self::assertCount( 1, $this->check( $html ) );
 	}
 
+	public function test_hinweis_nennt_for_attribut_und_aria_label(): void {
+		$findings = $this->check( '<input type="text" name="telefon">' );
+
+		self::assertCount( 1, $findings );
+		self::assertStringContainsString( 'for-Attribut', $findings[0]->hint );
+		self::assertStringContainsString( 'aria-label', $findings[0]->hint );
+	}
+
 	/**
 	 * Lässt die Prüfung über ein HTML-Fragment laufen.
 	 *

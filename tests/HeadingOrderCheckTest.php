@@ -54,6 +54,27 @@ final class HeadingOrderCheckTest extends TestCase {
 		self::assertStringContainsString( 'h1', $findings[0]->message );
 	}
 
+	public function test_hinweis_nennt_passende_ebene(): void {
+		$findings = $this->check( '<h1>A</h1><h2>B</h2><h4>C</h4>' );
+
+		self::assertCount( 1, $findings );
+		self::assertStringContainsString( 'von h4 auf h3', $findings[0]->hint );
+	}
+
+	public function test_hinweis_rechnet_von_der_vorherigen_ebene(): void {
+		$findings = $this->check( '<h2>A</h2><h5>B</h5>' );
+
+		self::assertCount( 1, $findings );
+		self::assertStringContainsString( 'von h5 auf h3', $findings[0]->hint );
+	}
+
+	public function test_hinweis_zur_zweiten_h1_nennt_h2(): void {
+		$findings = $this->check( '<h1>A</h1><h2>B</h2><h1>C</h1>' );
+
+		self::assertCount( 1, $findings );
+		self::assertStringContainsString( 'eine h2', $findings[0]->hint );
+	}
+
 	public function test_dokument_ohne_ueberschriften_liefert_nichts(): void {
 		self::assertSame( array(), $this->check( '<p>Nur Text.</p>' ) );
 	}
