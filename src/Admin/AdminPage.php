@@ -135,6 +135,7 @@ final class AdminPage {
 					<th scope="col"><?php esc_html_e( 'Art', 'a11y-content-check' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Befund', 'a11y-content-check' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Fundstelle', 'a11y-content-check' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'So behebst du es', 'a11y-content-check' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -149,6 +150,7 @@ final class AdminPage {
 							<td><?php echo esc_html( $this->severity_label( $finding->severity ) ); ?></td>
 							<td><?php echo esc_html( $finding->message ); ?></td>
 							<td><code><?php echo esc_html( $finding->snippet ); ?></code></td>
+							<td><?php echo esc_html( $finding->hint ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				<?php endforeach; ?>

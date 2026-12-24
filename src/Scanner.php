@@ -12,7 +12,7 @@ namespace A11yContentCheck;
 use WP_Query;
 
 /**
- * Die einzige Klasse des Plugins, die WordPress kennt.
+ * Die einzige Klasse des Plugins, die Inhalte aus WordPress lädt.
  *
  * Sie lädt die veröffentlichten Inhalte, macht aus dem HTML ein
  * durchsuchbares Dokument und reicht es an die Prüfungen weiter.
